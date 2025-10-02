@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Perle Segmentation Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"role\": \"annotator\"\n}"
+        },
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "List Users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Project\",\n  \"description\": \"Test\",\n  \"createdBy\": \"{{userId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/projects"
+      }
+    },
+    {
+      "name": "List Projects",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/projects" }
+    },
+    {
+      "name": "Create Image",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"uri\": \"https://example.com/image1.jpg\",\n  \"width\": 1024,\n  \"height\": 768\n}"
+        },
+        "url": "{{baseUrl}}/api/images"
+      }
+    },
+    {
+      "name": "Create Annotation (polygon)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"imageId\": \"{{imageId}}\",\n  \"label\": \"cat\",\n  \"annotatorId\": \"{{userId}}\",\n  \"mask\": {\n    \"type\": \"polygon\",\n    \"rings\": [[[0.1,0.1],[0.6,0.1],[0.6,0.5],[0.1,0.5]]] \n  }\n}"
+        },
+        "url": "{{baseUrl}}/api/annotations"
+      }
+    },
+    {
+      "name": "Get Annotation by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/annotations?id={{annotationId}}"
+      }
+    },
+    {
+      "name": "Query Annotations by Label & Annotator",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/annotations?label={{label}}&annotatorId={{userId}}&imageId={{imageId}}"
+      }
+    },
+    {
+      "name": "Get Annotation Rank",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/annotations/{{annotationId}}/rank"
+      }
+    },
+    {
+      "name": "Get Project by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Get Image by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/images/{{imageId}}"
+      }
+    },
+    {
+      "name": "List Images in Project",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/images/project/{{projectId}}"
+      }
+    },
+    {
+      "name": "Get Annotations by Image Rank",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/annotations/image/{{imageId}}/rank"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" },
+    { "key": "userId", "value": "REPLACE_ME" },
+    { "key": "projectId", "value": "REPLACE_ME" },
+    { "key": "imageId", "value": "REPLACE_ME" },
+    { "key": "annotationId", "value": "REPLACE_ME" },
+    { "key": "label", "value": "cat" }
+  ]
+}
+
+
+
